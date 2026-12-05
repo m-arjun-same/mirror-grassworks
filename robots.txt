@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /portal/
+
+Sitemap: https://grassworks.techredux.co/sitemap.xml

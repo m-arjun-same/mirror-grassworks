@@ -1,0 +1,202 @@
+<!--
+    Copyright © 2026 Tech Redux. All rights reserved. Includes Three.js Grassworks, original work by Muhammad Bilal Khan, Founder & CEO of Tech Redux. Unauthorized copying, reproduction, distribution, or use is prohibited.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#120f26" />
+<title>Your Year as a Meadow: GitHub Contributions in 3D</title>
+<meta name="description" content="Turn your GitHub contribution graph into a moonlit 3D meadow and fly through it. Free, real-time WebGPU, no sign-in. Grass by Three.js Grassworks." />
+<meta name="application-name" content="Your Year as a Meadow" />
+<meta name="author" content="Tech Redux" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Your Year as a Meadow" />
+<meta property="og:title" content="Your Year as a Meadow: GitHub Contributions in 3D" />
+<meta property="og:description" content="Every GitHub contribution grows a blade of grass. Fly through your year as a moonlit meadow, rendered live with Three.js and WebGPU." />
+<meta property="og:image:alt" content="A moonlit meadow of grass beds, one for every week of a GitHub contribution graph" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Your Year as a Meadow: GitHub Contributions in 3D" />
+<meta name="twitter:description" content="Every GitHub contribution grows a blade of grass. Fly through your year as a moonlit meadow." />
+<meta name="twitter:image:alt" content="A moonlit meadow of grass beds, one for every week of a GitHub contribution graph" />
+<link rel="canonical" href="index.html" />
+<meta property="og:url" content="index.html" />
+<meta property="og:image" content="og-image.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="og-image.jpg" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://grassworks.techredux.co/github-year#app","name":"Your Year as a Meadow","url":"https://grassworks.techredux.co/github-year","description":"Turn your GitHub contribution graph into a moonlit 3D meadow and fly through it. Free, real-time WebGPU, no sign-in. Grass by Three.js Grassworks.","inLanguage":"en","applicationCategory":"MultimediaApplication","operatingSystem":"Any device with a WebGPU-capable browser","browserRequirements":"Requires WebGPU","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Turns a public GitHub contribution graph into a 3D meadow","Fly-through camera across the year","Interactive grass that bends as you pass","Yearly summary: streaks, busiest month, languages","Downloadable poster"],"creator":{"@id":"https://techredux.co/#org"},"isBasedOn":{"@id":"https://grassworks.techredux.co/#software"},"image":"https://grassworks.techredux.co/github-year/og-image.jpg","screenshot":"https://grassworks.techredux.co/github-year/og-image.jpg"},{"@type":"SoftwareApplication","@id":"https://grassworks.techredux.co/#software","name":"Three.js Grassworks","url":"https://grassworks.techredux.co/","applicationCategory":"DeveloperApplication","description":"A real-time grass system for Three.js and WebGPU: instanced blades, billboard grass, level of detail, wind and interactive bending.","creator":{"@id":"https://techredux.co/#org"}},{"@type":"Organization","@id":"https://techredux.co/#org","name":"Tech Redux","url":"https://techredux.co/"}]}</script>
+<script>
+  // a link with ?u=<username> is a personal page, not a landing page: keep it out of search results (robots.txt also disallows it)
+  if (/[?&]u=/.test(location.search)) { var rb = document.createElement('meta'); rb.name = 'robots'; rb.content = 'noindex,follow'; document.head.appendChild(rb); }
+</script>
+<link rel="icon" href="mqC8AcVY7J/T0Gzbu0vji/2GJLh0gYp1.ico" sizes="32x32" />
+<link rel="stylesheet" href="zzExLmcU0y/RhYEB0eNHQpvwH.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+    "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+    "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  }
+}
+</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<!-- three.js and the addons are listed up front so they download in parallel with the app bundle, not after it has been parsed -->
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/DRACOLoader.js" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/BufferGeometryUtils.js" />
+<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+<script>
+  // Google Analytics (GA4). Not loaded on localhost, so local testing never reaches the reports.
+  // The page view is sent by hand with the query string removed: the URL carries ?u=<github username>, which must not reach GA.
+  if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-JE2ZHHYG5K', { send_page_view: false });
+    gtag('event', 'page_view', { page_location: location.origin + location.pathname, page_title: document.title });
+    var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-JE2ZHHYG5K';
+    document.head.appendChild(ga);
+  }
+</script>
+</head>
+<body data-state="boot">
+<noscript>
+  <main style="position:fixed;inset:0;display:grid;place-content:center;padding:24px;text-align:center;font-family:system-ui,sans-serif;color:#f3eefb;background:#120f26">
+    <p style="font-size:28px;font-weight:500;margin:0 0 12px">Your Year as a Meadow</p>
+    <p>Turn your GitHub contribution graph into a moonlit 3D meadow. This page needs JavaScript and a WebGPU-capable browser.</p>
+    <p>The grass is <a href="../index.html" style="color:#ffc36b">Three.js Grassworks</a>, a real-time grass system for Three.js and WebGPU.</p>
+  </main>
+</noscript>
+<canvas id="c"></canvas>
+<div id="labels" class="labels"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-blades" viewBox="0 0 32 32"><path fill="currentColor" d="M5 28C5 19 3.5 13 1 8c5 2.5 8 7 9.5 13C10.5 14 12 8 15 2c3 6 4.5 12 4.5 19C21 15 24 10.5 31 8c-3 5-4.5 11-4.5 20z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 16 16"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9 2h5v5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- Header: always on -->
+<header id="header" class="header">
+  <svg class="mark" aria-hidden="true"><use href="#i-blades" /></svg>
+  <div class="h-text">
+    <div id="hUser" class="h-user">Your year</div>
+    <div class="h-sub">as a meadow</div>
+  </div>
+</header>
+
+<label id="rangePill" class="pill range">
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  <span id="rangeText">Last 12 months</span>
+  <svg class="chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <select id="year" aria-label="Choose the period to grow"></select>
+</label>
+
+<!-- Intro -->
+<section id="intro" class="panel" aria-labelledby="title">
+  <svg class="grass" viewBox="0 0 520 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <h1 id="title">Every contribution is a patch of grass.</h1>
+  <p class="lede">Enter a GitHub username. Its contribution graph grows into a moonlit 3D meadow, and you fly low across it.</p>
+  <form id="form" autocomplete="off">
+    <label class="field">
+      <span class="prefix">github.com/</span>
+      <input id="username" name="username" placeholder="username" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-label="GitHub username" required />
+    </label>
+    <button type="submit" id="go" class="btn">Grow my meadow</button>
+  </form>
+  <p id="error" class="error" role="alert"></p>
+  <div class="try"><span>No username handy?</span>
+    <button type="button" class="eg" data-u="torvalds">torvalds</button>
+    <button type="button" class="eg" data-u="gaearon">gaearon</button>
+    <button type="button" class="eg" data-u="sindresorhus">sindresorhus</button>
+  </div>
+  <p class="made">
+    <svg aria-hidden="true"><use href="#i-blades" /></svg>
+    <span>Grass powered by <a href="../index.html" target="_blank" rel="noopener">Three.js Grassworks<svg aria-hidden="true"><use href="#i-ext" /></svg></a></span>
+  </p>
+  <details class="about">
+    <summary>How the meadow is made</summary>
+    <div class="about-body">
+      <p>Each public contribution plants grass: busy weeks grow thick beds, quiet weeks stay bare, and the whole year is laid out as one field you can fly across. Only public contributions are read, and this page keeps none of it.</p>
+      <p>The scene renders live in your browser with Three.js and WebGPU. The grass is <a href="../index.html" target="_blank" rel="noopener">Three.js Grassworks</a>, a grass system for Three.js with instanced blades, billboard grass, level of detail, wind and blades that bend as you pass.</p>
+      <p>Curious how it works? Start with <a href="../devlog/threejs-grass-from-single-blade-to-million-blade-field/index.html" target="_blank" rel="noopener">a single blade of grass and see how it grows into a million-blade field</a>, or try the <a href="../demo/index.html" target="_blank" rel="noopener">live Grassworks demo</a>.</p>
+    </div>
+  </details>
+</section>
+
+<div id="loading" class="loading" role="status"><span class="sprouts" aria-hidden="true"><i></i><i></i><i></i></span><span id="loadingText">Reading the soil…</span></div>
+
+<!-- Flight HUD -->
+<div id="hud" class="hud">
+  <div class="now"><div id="hudMonth" class="month"></div><div id="hudCount" class="count"></div></div>
+  <button id="skip" class="btn ghost small">Skip to the view</button>
+</div>
+<div id="toast" class="toast" role="status"><div class="t1"></div><div class="t2"></div></div>
+
+<!-- Persistent credit (flight) -->
+<a class="credit" href="../index.html" target="_blank" rel="noopener">
+  <svg aria-hidden="true"><use href="#i-blades" /></svg>
+  <span>Grass powered by Three.js Grassworks</span>
+</a>
+
+<!-- End: field report -->
+<section id="end" class="endbar" aria-label="Year summary">
+  <button id="endToggle" class="grab" type="button" aria-expanded="true" aria-label="Collapse summary"><span></span></button>
+  <div class="report">
+    <div class="who">
+      <img id="avatar" class="avatar" alt="" />
+      <div>
+        <div id="eUser" class="who-name"></div>
+        <div id="eRange" class="who-range"></div>
+      </div>
+    </div>
+    <dl class="nums">
+      <div class="num"><dt>Contributions</dt><dd id="sTotal"></dd></div>
+      <div class="num"><dt>Active days</dt><dd id="sActive"></dd></div>
+      <div class="num"><dt>Longest streak</dt><dd id="sStreak"></dd></div>
+      <div class="num"><dt>Busiest month</dt><dd id="sMonth"></dd></div>
+    </dl>
+    <div class="actions">
+      <button id="poster" class="btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Save poster
+      </button>
+      <button id="replay" class="btn ghost">Fly again</button>
+      <button id="another" class="btn ghost">New username</button>
+    </div>
+    <div class="langs">
+      <div class="sec">Languages</div>
+      <div id="langBar" class="langbar" aria-hidden="true"></div>
+      <div id="langs" class="langlist"></div>
+    </div>
+    <div class="graphwrap">
+      <div class="sec">Every day</div>
+      <div id="graph" class="graph"></div>
+    </div>
+    <p class="made">
+      <svg aria-hidden="true"><use href="#i-blades" /></svg>
+      <span>Grass powered by <a href="../index.html" target="_blank" rel="noopener">Three.js Grassworks<svg aria-hidden="true"><use href="#i-ext" /></svg></a></span>
+    </p>
+  </div>
+</section>
+
+<div id="nogpu" class="nogpu">
+  <div>
+    <svg class="mark" aria-hidden="true"><use href="#i-blades" /></svg>
+    <h2>This meadow needs WebGPU.</h2>
+    <p>Open it in a recent Chrome or Edge, or Safari 26 or later, and the grass will grow.</p>
+    <p class="made"><span>Grass powered by <a href="../index.html" target="_blank" rel="noopener">Three.js Grassworks</a></span></p>
+  </div>
+</div>
+
+<script type="module" src="LTgpWhFSm9/t6How3WjyU4MjV.js"></script>
+</body>
+</html>

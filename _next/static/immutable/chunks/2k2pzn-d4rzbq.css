@@ -1,0 +1,1 @@
+.perf-grid{grid-template-columns:1fr 1fr;gap:10px;margin:28px 0;display:grid}.perf-grid a{border:1px solid #ffffff17;border-radius:9px;gap:6px;padding:18px;text-decoration:none;display:grid}.perf-grid span{color:#ffffff94;font-size:13px}@media (max-width:650px){.perf-grid{grid-template-columns:1fr}}

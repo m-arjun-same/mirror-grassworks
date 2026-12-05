@@ -1,0 +1,1 @@
+.painter-workflows{grid-template-columns:1fr 1fr;gap:10px;margin:26px 0;display:grid}.painter-workflows>div{border:1px solid #ffffff17;border-radius:9px;padding:18px}.painter-workflows h3,.painter-workflows h4{color:#b9e66f;margin-top:0}@media (max-width:650px){.painter-workflows{grid-template-columns:1fr}}

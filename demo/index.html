@@ -1,0 +1,419 @@
+<!--
+    Copyright © 2026 Tech Redux. All rights reserved. Original work by Muhammad Bilal Khan, Founder & CEO of Tech Redux. Unauthorized copying, reproduction, distribution, or use is prohibited.
+-->
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+
+<title>Three.js Grassworks — Live Demo</title>
+
+<meta name="description" content="Experience Three.js Grassworks, a high-performance procedural grass system for Three.js with GPU-driven deformation, dynamic wind, terrain interaction, and real-time rendering.">
+
+<meta name="author" content="Tech Redux">
+<meta name="creator" content="Tech Redux">
+<meta name="publisher" content="Tech Redux">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="googlebot" content="index, follow, max-image-preview:large">
+
+<link rel="canonical" href="index.html">
+<link rel="icon" type="image/x-icon" href="qX9gELRlMC/Sj4Owaso1pvi.ico">
+<link rel="shortcut icon" href="qX9gELRlMC/Sj4Owaso1pvi.ico">
+
+<meta name="theme-color" content="#101510">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GRASSWORKS">
+<link rel="apple-touch-icon" sizes="180x180" href="qX9gELRlMC/LbkFA9WUt1oD.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Three.js Grassworks">
+<meta property="og:title" content="Three.js Grassworks — Live Demo">
+<meta property="og:description" content="Experience Three.js Grassworks, a high-performance procedural grass system for Three.js with GPU-driven deformation, dynamic wind, terrain interaction, and real-time rendering.">
+<meta property="og:url" content="index.html">
+<meta property="og:image" content="https://techredux.co/grassworks/showcase.jpg">
+<meta property="og:image:secure_url" content="https://techredux.co/grassworks/showcase.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three.js Grassworks high-performance procedural grass system">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Three.js Grassworks — Live Demo">
+<meta name="twitter:description" content="A high-performance procedural grass system for Three.js built for dense, dynamic, interactive grass environments.">
+<meta name="twitter:image" content="https://techredux.co/grassworks/showcase.jpg">
+<meta name="twitter:image:alt" content="Three.js Grassworks high-performance procedural grass system">
+<meta name="twitter:site" content="@bk23544">
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Three.js Grassworks",
+    "description": "A high-performance procedural grass system for Three.js built for dense, dynamic grass environments with GPU-driven deformation, terrain-aware rendering, wind simulation, real-time interaction, and large-scale grass rendering.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser",
+    "url": "https://grassworks.techredux.co/demo",
+    "image": "https://techredux.co/grassworks/showcase.jpg",
+    "author": {
+        "@type": "Organization",
+        "name": "Tech Redux",
+        "url": "https://techredux.co"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Tech Redux",
+        "url": "https://techredux.co"
+    },
+    "programmingLanguage": "JavaScript",
+    "softwareRequirements": "Three.js"
+}
+</script>
+
+<link rel="stylesheet" href="YGG1wU2AYe/1Z6RePkCfSLggh.css">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+
+</head>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JE2ZHHYG5K"></script>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  gtag('js', new Date());
+  gtag('config', 'G-JE2ZHHYG5K');
+</script>
+
+<body>
+
+    <!-- <div class="demo-announcement-bar">
+        <div class="demo-announcement-inner">
+            <span class="demo-announcement-dot"></span>
+    
+            <span class="demo-announcement-text">
+                Grassworks v1.1.0 is here · Get 50% off with code
+            </span>
+    
+            <a
+                href="../checkout/index.html"
+                class="demo-announcement-code"
+                id="demoAnnouncementCode"
+            >
+                GRASS50
+            </a>
+    
+            <span class="demo-announcement-divider">
+                ·
+            </span>
+    
+            <span class="demo-announcement-limited">
+                Limited time offer
+            </span>
+        </div>
+    </div> -->
+
+    <div class="main-app">
+        <canvas class="three-canvas"></canvas>
+    </div>
+
+
+<h1 class="sr-only">Three.js Grassworks — Interactive Grass System for Three.js Demo</h1>
+
+<!--
+<div class="black-bars">
+    <div class="black-bar"></div>
+    <div class="black-bar"></div>
+</div>
+-->
+
+<div class="controls-panel">
+    <div class="controls-scroll">
+        <button class="mobile-panel-toggle" type="button" aria-label="Toggle controls">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 15l6-6 6 6" />
+            </svg>
+        </button>
+
+        <div class="panel-header">
+            Controls
+        </div>
+
+        <!-- GRASS TYPE -->
+        <div class="section-title">Grass Type</div>
+
+        <div class="preset-select" id="grass-type-select">
+            <button class="preset-select-trigger" type="button">
+                <span>Blade</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M5.5 7.5L10 12l4.5-4.5" />
+                </svg>
+            </button>
+
+            <div class="preset-dropdown">
+                <button class="preset-option active" data-grass-type="blade">Blade</button>
+                <button class="preset-option" data-grass-type="billboard">Billboard</button>
+            </div>
+        </div>
+
+        <!-- MOOD -->
+        <div class="section-title">Mood</div>
+
+        <div class="preset-select mood-select" id="mood-select">
+            <button class="preset-select-trigger" type="button">
+                <span>Sunny</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M5.5 7.5L10 12l4.5-4.5" />
+                </svg>
+            </button>
+
+            <div class="preset-dropdown">
+                <button class="preset-option active" data-mood="sunny">Sunny</button>
+                <button class="preset-option" data-mood="goldenHour">Golden Hour</button>
+                <button class="preset-option" data-mood="rainy">Rain</button>
+                <button class="preset-option" data-mood="windy">Windy</button>
+                <button class="preset-option" data-mood="calm">Calm</button>
+                <button class="preset-option" data-mood="moonlight">Moon Light</button>
+                <button class="preset-option" data-mood="storm">Storm</button>
+            </div>
+        </div>
+
+        <!-- GRASS SPECIES -->
+        <div class="section-title species-section-title" id="species-section-title">Grass Species</div>
+
+        <div class="preset-select species-select" id="species-select">
+            <button class="preset-select-trigger" type="button">
+                <span>Perennial Ryegrass</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M5.5 7.5L10 12l4.5-4.5" />
+                </svg>
+            </button>
+
+            <div class="preset-dropdown">
+                <button class="preset-option active" data-species="perennialRyegrass">Perennial Ryegrass</button>
+                <button class="preset-option" data-species="sheepFescue">Sheep Fescue</button>
+                <button class="preset-option" data-species="bowed">Ghost of Tsushima</button>
+                <button class="preset-option" data-species="kentuckyBluegrass">Kentucky Bluegrass</button>
+                <button class="preset-option" data-species="bermudagrass">Bermuda Grass</button>
+            </div>
+        </div>
+
+        <!-- QUALITY -->
+        <div class="section-title">Quality</div>
+
+        <div class="preset-select" id="quality-select">
+            <button class="preset-select-trigger" type="button">
+                <span>High</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M5.5 7.5L10 12l4.5-4.5" />
+                </svg>
+            </button>
+
+            <div class="preset-dropdown">
+                <button class="preset-option" data-quality="performance">Performance</button>
+                <button class="preset-option" data-quality="balanced">Balanced</button>
+                <button class="preset-option active" data-quality="high">High</button>
+                <button class="preset-option" data-quality="ultra">Ultra</button>
+            </div>
+        </div>
+
+      <!-- SLIDERS -->
+<div style="margin-top: 18px;">
+    <div class="control-group">
+        <div class="control-label-row">
+            <span>Wind Strength</span>
+            <input type="number" id="wind-num" value="1.7" min="0.3" max="3" step="0.01" class="number-input">
+        </div>
+        <input type="range" id="wind-range" min="0.3" max="3" step="0.01" value="1.7" class="slider">
+    </div>
+
+    <div class="control-group">
+        <div class="control-label-row">
+            <span>Grass Height</span>
+            <input type="number" id="height-num" value="1.5" min="0.5" max="2.5" step="0.01" class="number-input">
+        </div>
+        <input type="range" id="height-range" min="0.5" max="2.5" step="0.01" value="1.5" class="slider">
+    </div>
+
+    <div class="control-group">
+        <div class="control-label-row">
+            <span>Simulation Speed</span>
+            <input type="number" id="speed-num" value="1" min="0.1" max="2" step="0.01" class="number-input">
+        </div>
+        <input type="range" id="speed-range" min="0.1" max="2" step="0.01" value="1" class="slider">
+    </div>
+
+
+    <div class="control-group">
+      <div class="control-label-row">
+          <span>Pixel Ratio</span>
+          <input type="number" id="pixel-num" value="1" min="0.1" max="2" step="0.01" class="number-input">
+      </div>
+      <input type="range" id="pixel-range" min="0.5" max="2" step="0.01" value="1" class="slider">
+  </div>
+</div>
+    
+   
+
+
+      
+
+        <!-- TOGGLE -->
+        <div class="toggle-row">
+            <span>Foot Interaction</span>
+
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <!-- BUY NOW -->
+        <a class="cta-btn" href="../checkout/index.html" id="ctaButton">
+            Get Grassworks - $100
+        </a>
+
+        <a class="cta-btn-docs" href="../docs/index.html">
+         View Docs
+      </a>
+    </div>
+    </div>
+</div>
+
+<!-- PRESET OVERLAY -->
+<div class="preset-overlay" id="preset-overlay">
+    <div class="preset-overlay__content">
+        <div class="preset-overlay__line"></div>
+
+        <div class="preset-overlay__label" id="preset-overlay-label"></div>
+
+        <div class="preset-overlay__line"></div>
+    </div>
+</div>
+
+<div id="fps-counter" class="fps-counter">
+    <div class="fps-counter__metric">
+        <span class="fps-counter__label">FPS</span>
+        <span id="fps-value" class="fps-counter__value">60</span>
+    </div>
+
+    <div class="fps-counter__metric">
+        <span class="fps-counter__label">TRIS</span>
+        <span id="tris-value" class="fps-counter__value">0</span>
+    </div>
+</div>
+
+<div class="demo-brand">
+    <div class="demo-brand-title">
+        <a href="../index.html">
+            <img src="qX9gELRlMC/iCAtn6IfK7zM.png" alt="Three.js Grassworks"/>
+        </a>
+    </div>
+
+    <div class="demo-description">
+        <span>
+            The grass throughout this environment is powered by Three.js Grassworks,
+            A complete grass system for Three.js and WebGPU, built for dense environments
+            with terrain-aware placement, dynamic movement, and scalable detail.
+        </span>
+    </div>
+
+    
+
+    <div class="demo-controls">
+        <div class="demo-control">
+            <span class="demo-control-key">MOUSE</span>
+            <span class="demo-control-label">Look around</span>
+        </div>
+
+        <div class="demo-control">
+            <span class="demo-control-key">WASD</span>
+            <span class="demo-control-label">Walk</span>
+        </div>
+
+        <div class="demo-control">
+            <span class="demo-control-key">SHIFT</span>
+            <span class="demo-control-label">Run</span>
+        </div>
+    </div>
+</div>
+ 
+<a class="mobile-cta-btn" href="../checkout/index.html" id="ctaButtonMobile">
+    Get Grassworks - $100
+</a>
+
+<div class="loading-overlay">
+    <img class="loading-logo" src="qX9gELRlMC/iCAtn6IfK7zM.png"/>
+
+    <a
+        href="https://techredux.co"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="product-credit loading-product-credit"
+    >
+        <span>A product by</span>
+        <img src="qX9gELRlMC/0nr5MXTUcVdP.png"/>
+    </a>
+
+    <div class="loading-items">
+        <div class="loader-logo">
+            <img src="qX9gELRlMC/H79sYzfHEonj.png" class="logo-outline" alt="">
+
+            <div class="logo-fill">
+                <img src="qX9gELRlMC/r64D1KlOfsl7.png" alt="">
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar-track">
+                <div class="progress-bar"></div>
+            </div>
+
+            <div class="progress-text">
+                <span id="status-label">Initializing...</span>
+                <span id="percent-label">0%</span>
+            </div>
+        </div>
+
+        <button class="start-button" id="startButton">Start</button>
+    </div>
+</div>
+
+<a
+    href="https://techredux.co"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="product-credit"
+>
+    <span>A product by</span>
+    <img src="qX9gELRlMC/0nr5MXTUcVdP.png"/>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+
+<script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+            "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.webgpu.js",
+            "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.tsl.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+        }
+    }
+</script>
+
+<script type="module" src="Ev1LQKRGMB/iUkeNlf12zGVFH.js"></script>
+
+
+</body>
+</html>

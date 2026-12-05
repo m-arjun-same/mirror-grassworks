@@ -1,0 +1,1 @@
+.comparison{grid-template-columns:1fr 1fr;gap:12px;margin:30px 0;display:grid}.comparison>div{background:#ffffff06;border:1px solid #ffffff17;border-radius:10px;padding:20px}.comparison h3{color:#b9e66f;margin-top:0}@media (max-width:650px){.comparison{grid-template-columns:1fr}}
